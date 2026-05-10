@@ -1,45 +1,54 @@
-# [Project name]
+# Konfide
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A same-day mental health therapy booking platform for Indian students and young working professionals.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
+- `npm run dev` (from `artifacts/konfide`) — run the Konfide frontend (port 24115)
+- `npm run dev` (from `artifacts/api-server`) — run the API server (port 8080)
+- `npm run typecheck` — full typecheck across all packages
+- `npm run build` — typecheck + build all packages
 - Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
+- npm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React 19, Vite 7, Tailwind CSS 4, shadcn/ui, framer-motion
+- Fonts: Cormorant Garamond (headings) + DM Sans (body)
+- Routing: wouter
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
+- Validation: Zod, drizzle-zod
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/konfide/` — React frontend (Konfide website)
+- `artifacts/api-server/` — Express API server
+- `artifacts/konfide/src/pages/` — all 7 pages (Home, FindTherapist, TherapistProfile, Booking, Pricing, About, ForCorporates)
+- `artifacts/konfide/src/components/shared/` — Navbar, Footer, Decorations, TherapistCard
+- `artifacts/konfide/src/data.ts` — all static therapist/review data
+- `artifacts/konfide/src/index.css` — theme variables + Google Fonts import
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Package manager switched from pnpm to npm; workflows run `npm run dev` directly from each artifact directory
+- All `catalog:` references replaced with explicit version numbers in each package.json
+- `workspace:*` replaced with `*` for cross-package references
+- Konfide is a static frontend site — no API calls, all data hardcoded in `src/data.ts`
+- Botanical decorations (BotanicalLeaf, FloatingCircle) are inline SVG/CSS components reused across all pages
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Multi-page therapy booking website with: Home landing page, therapist discovery + filtering, therapist profiles, 3-step booking wizard, pricing plans, about page, and corporate/B2B page.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Use npm (not pnpm) as the package manager
+- Do not change the design — the visual language (lavender palette, Cormorant Garamond, botanical decorations) is locked in
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Workflow commands run from *within* each artifact directory, so use `npm run dev` not `npm run dev --workspace=...`
+- Google Fonts `@import url(...)` must be the very first line of `index.css` before `@import "tailwindcss"`
+- `catalog:` version specifiers are pnpm-only — use explicit version strings with npm
